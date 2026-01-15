@@ -248,6 +248,3 @@ Cloud & DevOps Engineer
 AWS | Docker | Kubernetes | MongoDB | MERN | DevOps
 ```
 
----
-
-This README is **perfect for interviews, GitHub recruiters, and DevOps portfolios**.
