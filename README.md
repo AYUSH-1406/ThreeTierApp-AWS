@@ -1,7 +1,7 @@
 
-# 🌍 Wanderlust – 3-Tier MERN Application (AWS Deployment)
+# 🌍 Wanderlust – Production-Ready 3-Tier MERN Application (AWS)
 
-A **production-ready 3-tier web application** built using **Vite (Frontend)**, **Node.js/Express (Backend)**, and **MongoDB Atlas**, deployed on **AWS Free Tier** following cloud and DevOps best practices.
+A **cloud-native, production-ready 3-tier MERN application** built with **Vite (Frontend)**, **Node.js/Express (Backend)**, and **MongoDB Atlas**, deployed on **AWS Free Tier** using **Amazon EKS (Kubernetes)** and **S3 Static Website Hosting** following DevOps best practices.
 
 ---
 
@@ -12,27 +12,65 @@ User
  ↓
 S3 Static Website (Vite Frontend)
  ↓
-EC2 (Node.js Backend)
+AWS Application Load Balancer
+ ↓
+Amazon EKS (Node.js Backend Pods)
  ↓
 MongoDB Atlas (Managed Database)
 ```
 
-* **Frontend**: Vite + React (Static Hosting on S3)
-* **Backend**: Node.js + Express (Ubuntu EC2)
-* **Database**: MongoDB Atlas (Managed)
-* **Infrastructure**: AWS Free Tier
-* **Process Management**: PM2
+### Architecture Highlights
+
+* Frontend served as a **static SPA on S3**
+* Backend deployed as **containerized microservice on EKS**
+* Traffic routed via **ALB Ingress Controller**
+* Database managed externally using **MongoDB Atlas**
+* Designed for **scalability, high availability, and production use**
 
 ---
 
-## ✨ Features
+## 🧱 Technology Stack
 
-* Full-stack MERN application
+### Frontend
+
+* Vite + React
+* Hosted on **Amazon S3**
+* SPA routing enabled
+
+### Backend
+
+* Node.js + Express
+* Dockerized application
+* Deployed on **Amazon EKS**
+* Managed using **Kubernetes Deployments & Services**
+
+### Database
+
+* MongoDB Atlas (Managed NoSQL DB)
+* Secure IP whitelisting
+
+### Cloud & DevOps
+
+* AWS Free Tier
+* Amazon EKS
+* Amazon S3
+* AWS ALB Ingress Controller
+* Docker
+* Kubernetes (YAML manifests)
+* PM2 (local & EC2 testing phase)
+
+---
+
+## ✨ Key Features
+
+* Full-stack MERN architecture
 * Environment-based configuration
-* MongoDB Atlas integration
-* Production-ready backend (PM2)
-* SPA routing support on S3
-* Scalable and cloud-native design
+* Dockerized backend
+* Kubernetes-native deployment
+* External managed database (Atlas)
+* Scalable & cloud-ready design
+* Secure secret handling
+* Interview-ready DevOps project
 
 ---
 
@@ -41,16 +79,22 @@ MongoDB Atlas (Managed Database)
 ```
 wanderlust-3tier-project/
 │
-├── frontend/          # Vite frontend
+├── frontend/                  # Vite frontend
 │   ├── src/
-│   ├── dist/          # Production build
+│   ├── dist/                  # Production build
 │   └── .env.production
 │
-├── backend/           # Node.js backend
+├── backend/                   # Node.js backend
 │   ├── index.js
 │   ├── routes/
 │   ├── models/
+│   ├── Dockerfile
 │   └── .env
+│
+├── k8s/                        # Kubernetes manifests
+│   ├── backend-deployment.yaml
+│   ├── backend-service.yaml
+│   └── ingress.yaml
 │
 └── README.md
 ```
@@ -60,10 +104,12 @@ wanderlust-3tier-project/
 ## ⚙️ Prerequisites
 
 * Node.js ≥ 18
-* npm
+* Docker
+* kubectl
+* AWS CLI
+* eksctl
 * AWS Account (Free Tier)
 * MongoDB Atlas Account
-* Git
 
 ---
 
@@ -78,7 +124,7 @@ cd DevOps-Project-39/wanderlust-3tier-project
 
 ---
 
-### 2️⃣ Backend Setup
+### 2️⃣ Backend (Local)
 
 ```bash
 cd backend
@@ -93,13 +139,13 @@ MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/wanderlust
 NODE_ENV=development
 ```
 
-Start backend:
+Run backend:
 
 ```bash
 npm start
 ```
 
-Backend runs at:
+Backend URL:
 
 ```
 http://localhost:5000
@@ -107,7 +153,7 @@ http://localhost:5000
 
 ---
 
-### 3️⃣ Frontend Setup
+### 3️⃣ Frontend (Local)
 
 ```bash
 cd ../frontend
@@ -120,13 +166,13 @@ Create `.env`:
 VITE_API_URL=http://localhost:5000
 ```
 
-Start frontend:
+Run frontend:
 
 ```bash
 npm run dev
 ```
 
-Frontend runs at:
+Frontend URL:
 
 ```
 http://localhost:5173
@@ -134,47 +180,58 @@ http://localhost:5173
 
 ---
 
-## ☁️ AWS Deployment Overview
+## ☁️ AWS Production Deployment
 
-### Backend
+### 🔹 Backend Deployment (Amazon EKS)
 
-* Deployed on **Ubuntu EC2**
-* Managed using **PM2**
-* Exposed via **EC2 Public IP**
-* Connected to **MongoDB Atlas**
+* Backend containerized using Docker
+* Image pushed to **Amazon ECR**
+* Kubernetes resources:
 
-### Frontend
+  * Deployment
+  * ClusterIP Service
+  * ALB Ingress
+* Backend exposed via **Application Load Balancer**
+* Environment variables injected via Kubernetes manifests
 
-* Built using `npm run build`
-* Hosted on **S3 Static Website Hosting**
-* SPA routing configured using `index.html`
+```bash
+kubectl apply -f k8s/
+```
+
+---
+
+### 🔹 Frontend Deployment (Amazon S3)
+
+```bash
+cd frontend
+npm run build
+```
+
+* Upload `dist/` contents to S3 bucket
+* Enable **Static Website Hosting**
+* Configure `index.html` as error document for SPA routing
 
 ---
 
 ## 🔐 Security Best Practices
 
-* Environment variables used for secrets
+* Secrets managed via environment variables
 * MongoDB Atlas IP whitelisting
-* EC2 access restricted via Security Groups
-* No credentials committed to GitHub
+* EKS access via IAM roles
+* Security Groups restricted
+* No secrets committed to GitHub
 
 ---
 
 ## 📈 Future Enhancements
 
-* Docker containerization
-* Kubernetes (EKS) deployment
 * CI/CD with GitHub Actions
-* Application Load Balancer (ALB)
+* Helm charts
+* Horizontal Pod Autoscaler (HPA)
 * CloudFront + HTTPS
-* Secrets Manager integration
-* Auto-scaling with HPA
-
----
-
-## 🧠 Interview Explanation (Quick)
-
-> “This project follows a 3-tier architecture where the frontend is hosted on S3, backend runs on EC2 with PM2, and MongoDB Atlas is used as a managed database. It’s designed to be cloud-native, scalable, and production-ready.”
+* AWS Secrets Manager
+* Blue-Green / Canary deployments
+* Observability (Prometheus + Grafana)
 
 ---
 
@@ -183,6 +240,14 @@ http://localhost:5173
 **Ayush Srivastava**
 Cloud & DevOps Engineer
 
+---
 
-* **Add architecture diagram**
-* **Add badges (AWS, Docker, Kubernetes)**
+## 🏷️ Badges (Optional)
+
+```
+AWS | Docker | Kubernetes | MongoDB | MERN | DevOps
+```
+
+---
+
+This README is **perfect for interviews, GitHub recruiters, and DevOps portfolios**.
