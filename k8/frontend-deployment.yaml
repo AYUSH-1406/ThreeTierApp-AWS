@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wanderlust-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: wanderlust-frontend
+  template:
+    metadata:
+      labels:
+        app: wanderlust-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: 203071037199.dkr.ecr.ap-south-1.amazonaws.com/wanderlust-frontend:node-v12
+        ports:
+        - containerPort: 4173
